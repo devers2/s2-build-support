@@ -34,7 +34,7 @@ pluginManagement {
 
 ```kotlin
 plugins {
-    id("io.github.devers2.buildsupport") version "1.0.1"
+    id("io.github.devers2.buildsupport") version "2.2.1"
 }
 ```
 
@@ -69,7 +69,7 @@ Maven Central에 아티팩트 하나를 배포하는 일반적인 라이브러�
 import io.github.devers2.buildsupport.S2BuildUtils
 
 plugins {
-    id("io.github.devers2.buildsupport") version "1.0.1"
+    id("io.github.devers2.buildsupport") version "2.2.1"
     `java-library`
     `maven-publish`
     signing
@@ -124,4 +124,4 @@ S2BuildUtils.configureTestDefaults(project)
 
 ---
 
-s2-build-support Version: 1.0.1 (2026-11-21)
+s2-build-support Version: 2.2.1 (2026-12-02)

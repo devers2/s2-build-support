@@ -2744,11 +2744,15 @@ public class S2BuildUtils {
                 .getByType(org.gradle.api.publish.PublishingExtension.class);
 
         project.getExtensions().configure(org.gradle.plugins.signing.SigningExtension.class, signing -> {
-            // 배포(Publish) 태스크가 실행될 때만 서명 필수 (그 외 일반 빌드에서는 건너뜀)
-            // publishToMavenLocal 은 내 PC 에만 쓰므로 서명을 요구하지 않음 | Not for publishToMavenLocal (local only)
+            // Maven Central(CentralPortal)로 올릴 때만 서명 필수 (그 외 일반 빌드에서는 건너뜀)
+            // publishToMavenLocal 은 내 PC 에만 쓰므로, GitHub Packages(s2-packages 등)는 서명을 요구하지 않으므로 필수가 아님 —
+            // 서명 키가 없으면 서명 없이 올라가고, 있으면 서명도 함께 올라간다
+            // | Required only for Maven Central; not for publishToMavenLocal or GitHub Packages (signed only if a key is configured)
             signing.setRequired((java.util.concurrent.Callable<Boolean>) () -> project.getGradle().getTaskGraph()
                     .getAllTasks().stream()
-                    .anyMatch(t -> t instanceof org.gradle.api.publish.maven.tasks.PublishToMavenRepository));
+                    .anyMatch(t -> t instanceof org.gradle.api.publish.maven.tasks.PublishToMavenRepository publish
+                            && publish.getRepository() != null
+                            && "CentralPortal".equals(publish.getRepository().getName())));
             // 현재 등록된 Publication은 물론, 이후 추가되는 Publication에도 반응적으로 서명 적용
             publishing.getPublications().all(signing::sign);
         });

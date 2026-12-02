@@ -2,6 +2,15 @@
 
 [English](./CHANGELOG.md) | **한국어**
 
+## [2.2.1] - 미배포(Maven Central 배포 때 날짜를 적음)
+
+버전 번호를 s2-util·s2-kit 과 맞췄습니다(1.0.1 다음이 2.2.1).
+
+### 변경
+
+- `configurePublishSigning`(`configureLibraryPublishing`·`configureCentralPortalRepository` 가 부름): 서명을 **Maven Central(`CentralPortal`)로 올릴 때만** 필수로 봅니다.
+  GitHub Packages(`configureGitHubPackagesRepository`)로만 올릴 때는 서명 키가 없어도 배포됩니다(키가 있으면 서명도 함께 올라감).
+
 ## [1.0.1] - 2026-11-21
 
 ### ⚠️ 동작 변경
