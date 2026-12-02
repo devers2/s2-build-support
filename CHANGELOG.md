@@ -2,9 +2,7 @@
 
 **English** | [한국어](./CHANGELOG.ko.md)
 
-## [2.2.1] - Unreleased (date set on the Maven Central release)
-
-The version number now follows s2-util and s2-kit (2.2.1 comes after 1.0.1).
+## [1.0.2] - Unreleased (date set on the Maven Central release)
 
 ### Changed
 

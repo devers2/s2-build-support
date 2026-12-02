@@ -2,9 +2,7 @@
 
 [English](./CHANGELOG.md) | **한국어**
 
-## [2.2.1] - 미배포(Maven Central 배포 때 날짜를 적음)
-
-버전 번호를 s2-util·s2-kit 과 맞췄습니다(1.0.1 다음이 2.2.1).
+## [1.0.2] - 미배포(Maven Central 배포 때 날짜를 적음)
 
 ### 변경
 

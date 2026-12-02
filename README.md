@@ -34,7 +34,7 @@ pluginManagement {
 
 ```kotlin
 plugins {
-    id("io.github.devers2.buildsupport") version "2.2.1"
+    id("io.github.devers2.buildsupport") version "1.0.2"
 }
 ```
 
@@ -69,7 +69,7 @@ A typical library that publishes a single artifact to Maven Central:
 import io.github.devers2.buildsupport.S2BuildUtils
 
 plugins {
-    id("io.github.devers2.buildsupport") version "2.2.1"
+    id("io.github.devers2.buildsupport") version "1.0.2"
     `java-library`
     `maven-publish`
     signing
@@ -124,4 +124,4 @@ This module utilizes the following high-quality open-source library:
 
 ---
 
-s2-build-support Version: 2.2.1 (2026-12-02)
+s2-build-support Version: 1.0.2 (2026-12-02)
