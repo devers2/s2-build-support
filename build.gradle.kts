@@ -54,14 +54,14 @@ group = project.property("group").toString()
 version = project.property("version").toString()
 
 /**
- * 의존성 저장소 — Maven Central 을 먼저 찾고, 없을 때만 GitHub Packages(devers2/s2-packages)에서 찾는다.
+ * 의존성 저장소 — Maven Central 을 먼저 찾고, 없을 때만 GitHub Packages(devershq/packages)에서 찾는다.
  * s2-core 처럼 Central 에 올리기 전 버전을 GitHub Packages 에만 올려 둔 경우에도 받게 하기 위함.
  * Central 이 먼저라 Central 에 있는 버전은 토큰 없이 받는다(인증 실패는 다음 저장소로 넘어가지 않고 빌드를 멈추므로 순서가 중요).
  * 인증: gpr.user / gpr.key(read:packages) 또는 환경 변수 GITHUB_ACTOR / GITHUB_TOKEN(CI). devers2 묶음만 여기서 찾는다.
  */
 fun RepositoryHandler.s2DependencyRepositories() {
     mavenCentral()
-    maven("https://maven.pkg.github.com/devers2/s2-packages") {
+    maven("https://maven.pkg.github.com/devershq/packages") {
         name = "s2Packages"
         credentials {
             username = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
@@ -163,7 +163,7 @@ publishing {
             pom {
                 name = project.name
                 description = "S2 Build Support - Gradle plugin with shared build conventions and publishing helpers for S2 projects"
-                url = "https://github.com/devers2/s2-build-support"
+                url = "https://github.com/devershq/s2-build-support"
                 licenses {
                     license {
                         name = "The Apache License, Version 2.0"
@@ -176,13 +176,13 @@ publishing {
                         name = "이승수"
                         email = "eseungsu.dev@gmail.com"
                         organization = "devers2"
-                        organizationUrl = "https://github.com/devers2"
+                        organizationUrl = "https://github.com/devershq"
                     }
                 }
                 scm {
-                    connection = "scm:git:git://github.com/devers2/s2-build-support.git"
-                    developerConnection = "scm:git:ssh://github.com/devers2/s2-build-support.git"
-                    url = "https://github.com/devers2/s2-build-support"
+                    connection = "scm:git:git://github.com/devershq/s2-build-support.git"
+                    developerConnection = "scm:git:ssh://github.com/devershq/s2-build-support.git"
+                    url = "https://github.com/devershq/s2-build-support"
                 }
             }
         }

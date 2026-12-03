@@ -2,7 +2,7 @@
 
 🌐 **English** | [한국어](README.ko.md)
 
-[![Java CI](https://github.com/devers2/s2-build-support/actions/workflows/ci.yml/badge.svg)](https://github.com/devers2/s2-build-support/actions/workflows/ci.yml)
+[![Java CI](https://github.com/devershq/s2-build-support/actions/workflows/ci.yml/badge.svg)](https://github.com/devershq/s2-build-support/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.devers2.internal/s2-build-support?color=brightgreen&label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.devers2.internal/s2-build-support)
 [![Java 17+](https://img.shields.io/badge/Java-17%2B-blue?logo=openjdk)](https://openjdk.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](./LICENSE)

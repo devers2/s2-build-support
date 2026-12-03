@@ -2666,7 +2666,7 @@ public class S2BuildUtils {
      * </p>
      *
      * @param project   The Gradle project instance | Gradle 프로젝트 객체
-     * @param repoOwner GitHub repository owner (e.g. "devers2") | GitHub 리포지토리 소유자
+     * @param repoOwner GitHub repository owner (e.g. "devershq") | GitHub 리포지토리 소유자
      * @param repoName  GitHub repository name (e.g. "s2-util") | GitHub 리포지토리 이름
      */
     public static void configureGitHubPackagesRepository(Project project, String repoOwner, String repoName) {
@@ -2745,7 +2745,7 @@ public class S2BuildUtils {
 
         project.getExtensions().configure(org.gradle.plugins.signing.SigningExtension.class, signing -> {
             // Maven Central(CentralPortal)로 올릴 때만 서명 필수 (그 외 일반 빌드에서는 건너뜀)
-            // publishToMavenLocal 은 내 PC 에만 쓰므로, GitHub Packages(s2-packages 등)는 서명을 요구하지 않으므로 필수가 아님 —
+            // publishToMavenLocal 은 내 PC 에만 쓰므로, GitHub Packages(devershq/packages 등)는 서명을 요구하지 않으므로 필수가 아님 —
             // 서명 키가 없으면 서명 없이 올라가고, 있으면 서명도 함께 올라간다
             // | Required only for Maven Central; not for publishToMavenLocal or GitHub Packages (signed only if a key is configured)
             signing.setRequired((java.util.concurrent.Callable<Boolean>) () -> project.getGradle().getTaskGraph()
@@ -2867,7 +2867,7 @@ public class S2BuildUtils {
      * @param publication The Maven publication to configure | 설정할 Maven Publication
      * @param name        POM {@code <name>} | POM {@code <name>}
      * @param description POM {@code <description>} | POM {@code <description>}
-     * @param repoUrl     GitHub repository URL, e.g. {@code https://github.com/devers2/s2-util} | GitHub 리포지토리 URL
+     * @param repoUrl     GitHub repository URL, e.g. {@code https://github.com/devershq/s2-util} | GitHub 리포지토리 URL
      */
     public static void applyStandardPom(org.gradle.api.publish.maven.MavenPublication publication, String name,
             String description, String repoUrl) {
@@ -2959,7 +2959,7 @@ public class S2BuildUtils {
      * @param project     The Gradle project instance | Gradle 프로젝트 객체
      * @param name        POM {@code <name>} | POM {@code <name>}
      * @param description POM {@code <description>} | POM {@code <description>}
-     * @param repoUrl     GitHub repository URL, e.g. {@code https://github.com/devers2/s2-util} | GitHub 리포지토리 URL
+     * @param repoUrl     GitHub repository URL, e.g. {@code https://github.com/devershq/s2-util} | GitHub 리포지토리 URL
      */
     public static void configureLibraryPublishing(Project project, String name, String description, String repoUrl) {
         if (!project.getPluginManager().hasPlugin("maven-publish")) {
